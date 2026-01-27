@@ -13,12 +13,20 @@ const Sidebar = () => {
   return (
     <aside className="sidebar">
       <div className="flex size-full flex-col gap-4">
+        {/* LOGO SECTION */}
         <Link href="/" className="sidebar-logo">
-          <Image src="/assets/images/logo-text.svg" alt="logo" width={180} height={28} />
+          <Image 
+            src="/assets/images/logo-text.png" 
+            alt="logo" 
+            width={180} 
+            height={28} 
+          />
         </Link>
 
+        {/* NAVIGATION SECTION */}
         <nav className="sidebar-nav">
           <SignedIn>
+            {/* Main Links (Top section) */}
             <ul className="sidebar-nav_elements">
               {navLinks.slice(0, 6).map((link) => {
                 const isActive = link.route === pathname
@@ -30,7 +38,7 @@ const Sidebar = () => {
                     <Link className="sidebar-link" href={link.route}>
                       <Image 
                         src={link.icon}
-                        alt="logo"
+                        alt="nav icon"
                         width={24}
                         height={24}
                         className={`${isActive && 'brightness-200'}`}
@@ -40,9 +48,9 @@ const Sidebar = () => {
                   </li>
                 )
               })}
-              </ul>
+            </ul>
 
-
+            {/* Bottom Links (Profile/Credits section) */}
             <ul className="sidebar-nav_elements">
               {navLinks.slice(6).map((link) => {
                 const isActive = link.route === pathname
@@ -54,7 +62,7 @@ const Sidebar = () => {
                     <Link className="sidebar-link" href={link.route}>
                       <Image 
                         src={link.icon}
-                        alt="logo"
+                        alt="nav icon"
                         width={24}
                         height={24}
                         className={`${isActive && 'brightness-200'}`}
@@ -65,6 +73,7 @@ const Sidebar = () => {
                 )
               })}
 
+              {/* User Profile Button */}
               <li className="flex-center cursor-pointer gap-2 p-4">
                 <UserButton afterSignOutUrl='/' showName />       
               </li>

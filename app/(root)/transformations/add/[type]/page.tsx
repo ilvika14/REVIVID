@@ -6,11 +6,19 @@ import { getUserById } from '@/lib/actions/user.actions';
 import { auth } from '@clerk/nextjs/server';
 import { redirect } from 'next/navigation';
 
-const AddTransformationTypePage = async ({ params: { type } }: SearchParamProps) => {
-  const { userId } = await auth();
-  const transformation = transformationTypes[type];
 
-  if(!userId) redirect('/sign-in')
+const AddTransformationTypePage = async ({ params }: SearchParamProps) => {
+
+  const { type } = await params; 
+
+  const { userId } = await auth();
+  if (!userId) redirect('/sign-in');
+
+  const transformation = transformationTypes[type as keyof typeof transformationTypes];
+
+  if (!transformation) {
+    return redirect('/');
+  }
 
   const user = await getUserById(userId);
 
@@ -32,5 +40,4 @@ const AddTransformationTypePage = async ({ params: { type } }: SearchParamProps)
     </>
   )
 }
-
 export default AddTransformationTypePage
